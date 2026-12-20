@@ -1,0 +1,6 @@
+import { api, apiUrl } from '../lib/api';
+const MAX_FILE_BYTES=5*1024*1024; const ALLOWED_TYPES=['image/jpeg','image/png','image/webp','image/gif'];
+export function validateImageFile(file:File):string|null{if(!ALLOWED_TYPES.includes(file.type))return 'Only JPEG, PNG, WebP or GIF images are allowed.';if(file.size>MAX_FILE_BYTES)return 'Each image must be smaller than 5 MB.';return null;}
+export async function uploadDonationImages(files:File[],userId:string):Promise<string[]>{const keys:string[]=[];for(const file of files){const error=validateImageFile(file);if(error)throw new Error(error);const signed=await api<{uploadUrl:string;key:string}>('/uploads/presign',{method:'POST',body:JSON.stringify({fileName:file.name,contentType:file.type,size:file.size})});const uploaded=await fetch(signed.uploadUrl,{method:'PUT',headers:{'Content-Type':file.type},body:file});if(!uploaded.ok)throw new Error('Image upload failed. Please check S3 CORS and bucket configuration.');keys.push(signed.key);}return keys;}
+export function resolveImageUrl(key:string):string{return apiUrl(`/uploads/view?key=${encodeURIComponent(key)}`);}
+export function resolveImageUrls(keys:string[]):string[]{return keys.map(resolveImageUrl);}

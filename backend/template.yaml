@@ -1,0 +1,92 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Winter Help Connect API, DynamoDB tables and private S3 bucket
+Globals:
+  Function:
+    Runtime: nodejs20.x
+    Timeout: 30
+    MemorySize: 512
+Resources:
+  UsersTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: WinterHelpUsers
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions: [{AttributeName: id, AttributeType: S}]
+      KeySchema: [{AttributeName: id, KeyType: HASH}]
+  DonationsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: WinterHelpDonations
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions: [{AttributeName: id, AttributeType: S}]
+      KeySchema: [{AttributeName: id, KeyType: HASH}]
+  RequestsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: WinterHelpRequests
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions: [{AttributeName: id, AttributeType: S}]
+      KeySchema: [{AttributeName: id, KeyType: HASH}]
+  MessagesTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: WinterHelpMessages
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions: [{AttributeName: id, AttributeType: S}]
+      KeySchema: [{AttributeName: id, KeyType: HASH}]
+  DonationImagesBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub winter-help-connect-images-${AWS::AccountId}-${AWS::Region}
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        IgnorePublicAcls: true
+        BlockPublicPolicy: true
+        RestrictPublicBuckets: true
+      CorsConfiguration:
+        CorsRules:
+          - AllowedMethods: [GET, PUT, HEAD]
+            AllowedOrigins: ['http://localhost:5173']
+            AllowedHeaders: ['*']
+            MaxAge: 3000
+  ApiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: .
+      Handler: src/lambda.handler
+      Environment:
+        Variables:
+          USERS_TABLE: !Ref UsersTable
+          DONATIONS_TABLE: !Ref DonationsTable
+          REQUESTS_TABLE: !Ref RequestsTable
+          MESSAGES_TABLE: !Ref MessagesTable
+          S3_BUCKET: !Ref DonationImagesBucket
+          JWT_SECRET: '{{resolve:ssm-secure:/winter-help-connect/jwt-secret}}'
+          CORS_ORIGIN: '*'
+      Policies:
+        - DynamoDBCrudPolicy: {TableName: !Ref UsersTable}
+        - DynamoDBCrudPolicy: {TableName: !Ref DonationsTable}
+        - DynamoDBCrudPolicy: {TableName: !Ref RequestsTable}
+        - DynamoDBCrudPolicy: {TableName: !Ref MessagesTable}
+        - S3CrudPolicy: {BucketName: !Ref DonationImagesBucket}
+      Events:
+        Api:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Path: /{proxy+}
+            Method: ANY
+  HttpApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      CorsConfiguration:
+        AllowOrigins: ['*']
+        AllowHeaders: [authorization, content-type]
+        AllowMethods: [GET, POST, PATCH, DELETE, OPTIONS]
+Outputs:
+  ApiUrl:
+    Description: API base URL
+    Value: !Sub 'https://${HttpApi}.execute-api.${AWS::Region}.amazonaws.com'
+  ImagesBucket:
+    Value: !Ref DonationImagesBucket
