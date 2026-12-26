@@ -162,13 +162,13 @@ export default function Home() {
             </div>
           ) : (
             <div className="mt-8 grid gap-6 md:grid-cols-3">
-              {(Array.isArray(featured) ? featured : []).map((d) => (
-  <DonationCard
-    key={d.id}
-    donation={d}
-    imageUrl={d.images?.[0] ? resolveImageUrl(d.images[0]) : undefined}
-  />
-))}
+              {featured.map((d) => (
+                <DonationCard
+                  key={d.id}
+                  donation={d}
+                  imageUrl={d.images?.[0] ? resolveImageUrl(d.images[0]) : undefined}
+                />
+              ))}
             </div>
           )}
           <div className="mt-6 text-center sm:hidden">

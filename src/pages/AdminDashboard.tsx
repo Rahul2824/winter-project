@@ -7,7 +7,7 @@ import { Spinner, Alert } from '../components/Feedback';
 import { statsService, contactService } from '../services/statsService';
 import { donationService } from '../services/donationService';
 import { requestService } from '../services/requestService';
-import { api } from '../lib/api';
+import { supabase } from '../lib/supabase';
 import { resolveImageUrls } from '../services/storageService';
 import { STATUS_STYLES } from '../lib/constants';
 import type { AdminStats, ContactMessage, Donation, DonationRequest, Profile } from '../lib/types';
@@ -30,13 +30,13 @@ export default function AdminDashboard() {
     try {
       const [s, u, d, r, m] = await Promise.all([
         statsService.getAdminStats(),
-        api<Profile[]>('/admin/users'),
+        supabase.from('profiles').select('*').order('created_at', { ascending: false }),
         donationService.list({}),
         requestService.listAll(),
         contactService.listAll(),
       ]);
       setStats(s);
-      setUsers(u);
+      setUsers((u.data ?? []) as Profile[]);
       setDonations(d);
       setRequests(r);
       setMessages(m);
@@ -70,7 +70,7 @@ export default function AdminDashboard() {
 
   const setUserRole = async (p: Profile, role: Profile['role']) => {
     try {
-      await api(`/admin/users/${encodeURIComponent(p.id)}`, { method: 'PATCH', body: JSON.stringify({ role }) });
+      await supabase.from('profiles').update({ role }).eq('id', p.id);
       await load();
       setActionMsg(`${p.email} is now a ${role}.`);
     } catch (err) {

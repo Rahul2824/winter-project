@@ -37,7 +37,7 @@ export default function DonationDetails() {
         setDonation(d);
         if (d.images?.length) setImages(resolveImageUrls(d.images));
         if (user) {
-          const existing = await requestService.listForReceiver(user.id).catch(() => []);
+          const existing = await requestService.listForDonor(d.donor_id).catch(() => []);
           setRequested(
             existing.some((r) => r.donation_id === d.id && r.receiver_id === user.id && r.status === 'pending')
           );

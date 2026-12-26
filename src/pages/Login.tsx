@@ -69,7 +69,9 @@ export default function Login() {
             <Link to="/register" className="text-sky-600 font-medium hover:underline">Create an account</Link>
           </p>
         </form>
-
+        <div className="mt-4 text-center text-xs text-slate-400">
+          Demo accounts: donor@winterhelp.org / DonorPass123! · receiver@winterhelp.org / ReceiverPass123!
+        </div>
       </div>
     </div>
   );

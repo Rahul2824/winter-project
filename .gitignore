@@ -21,9 +21,3 @@ dist-ssr
 *.sln
 *.sw?
 .env
-
-backend/node_modules
-backend/.env
-.env.local
-.env.*
-!.env.example
