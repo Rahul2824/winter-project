@@ -161,7 +161,12 @@ export default function DonationDetails() {
               </div>
             </div>
 
-           
+            <div className="bg-white rounded-2xl shadow-soft border border-slate-100 p-6">
+              <h3 className="heading-font font-semibold text-slate-800 mb-2">Description</h3>
+              <p className="text-sm text-slate-600 leading-relaxed whitespace-pre-line">
+                {donation.description || 'No description provided.'}
+              </p>
+            </div>
 
             {donor && (
               <div className="bg-white rounded-2xl shadow-soft border border-slate-100 p-6">
