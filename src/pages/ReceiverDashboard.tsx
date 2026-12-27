@@ -87,9 +87,9 @@ export default function ReceiverDashboard() {
               </Link>
             </div>
           ) : (
-            <div className="space-y-3">
+            <div className="space-y-3"> 
               {requests.slice(0, 3).map((r) => (
-                <div key={r.id} className="bg-white rounded-2xl shadow-soft border border-slate-100 p-4 flex flex-wrap items-center justify-between gap-3">
+                <div key={r.id} className="bg-white  rounded-2xl shadow-soft border border-slate-100 p-4 flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <p className="font-medium text-slate-800">{r.donations?.title ?? 'Donation removed'}</p>
                     <p className="text-xs text-slate-400">Requested {new Date(r.created_at).toLocaleDateString()}</p>
@@ -98,9 +98,20 @@ export default function ReceiverDashboard() {
                 </div>
               ))}
             </div>
+            
           )}
         </div>
-
+ <div className="space-y-3"> 
+              {requests.slice(0, 3).map((r) => (
+                <div key={r.id} className="bg-white  rounded-2xl shadow-soft border border-slate-100 p-4 flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <p className="font-medium text-slate-800">{r.donations?.title ?? 'Donation removed'}</p>
+                    <p className="text-xs text-slate-400">Requested {new Date(r.created_at).toLocaleDateString()}</p>
+                  </div>
+                  <span className={`px-2.5 py-1 rounded-full text-xs font-semibold capitalize ${STATUS_STYLES[r.status]}`}>{r.status}</span>
+                </div>
+              ))}
+            </div>
         <div>
           <h2 className="heading-font text-xl font-semibold text-slate-800 mb-4">Available near you</h2>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
