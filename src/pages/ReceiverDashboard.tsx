@@ -103,6 +103,8 @@ export default function ReceiverDashboard() {
         </div>
 <div>
   <h1>hi</h1>
+  <h1>hi</h1>
+  <h1>hi</h1>
 </div>
         <div>
           <h2 className="heading-font text-xl font-semibold text-slate-800 mb-4">Available near you</h2>
