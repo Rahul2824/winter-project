@@ -95,13 +95,15 @@ export default function ReceiverDashboard() {
                     <p className="text-xs text-slate-400">Requested {new Date(r.created_at).toLocaleDateString()}</p>
                   </div>
                   <span className={`px-2.5 py-1 rounded-full text-xs font-semibold capitalize ${STATUS_STYLES[r.status]}`}>{r.status}</span>
-                </div>
+                        </div>
               ))}
             </div>
             
           )}
         </div>
-
+<div>
+  <h1>hi</h1>
+</div>
         <div>
           <h2 className="heading-font text-xl font-semibold text-slate-800 mb-4">Available near you</h2>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
