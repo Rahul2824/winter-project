@@ -63,8 +63,12 @@ export default function Contact() {
             <p className="heading-font font-semibold">Response time</p>
             <p className="mt-1 text-sm text-sky-100">We usually reply within one business day. For urgent winter emergencies, please contact your local shelter first.</p>
           </div>
+          <div className="bg-gradient-to-br from-sky-600 to-sky-400 text-white rounded-2xl p-6">
+            <p className="heading-font font-semibold">Response time</p>
+            <p className="mt-1 text-sm text-sky-100">We usually reply within one business day. For urgent winter emergencies, please contact your local shelter first.</p>
+          </div>
         </div>
-
+          
         <div className="lg:col-span-3">
           <form onSubmit={handleSubmit} className="bg-white rounded-2xl shadow-soft border border-slate-100 p-6 sm:p-8 space-y-4" noValidate>
             {status === 'sent' && <Alert kind="success">Thank you! Your message has been sent. We will get back to you soon.</Alert>}
