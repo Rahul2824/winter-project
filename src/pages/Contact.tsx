@@ -53,7 +53,7 @@ export default function Contact() {
               <span className="flex items-center justify-center h-11 w-11 rounded-xl bg-sky-50 text-sky-600">
                 <c.icon className="h-5 w-5" />
               </span>
-              <div>
+              <div> 
                 <p className="text-sm font-medium text-slate-800">{c.title}</p>
                 <p className="text-sm text-slate-500">{c.text}</p>
               </div>
@@ -75,6 +75,9 @@ export default function Contact() {
                 <label htmlFor="name" className="block text-sm font-medium text-slate-700 mb-1">Your name</label>
                 <input id="name" className="input-field" placeholder="Jane Snow" {...field('name')} />
                 {errors.name && <p className="mt-1 text-xs text-rose-600">{errors.name}</p>}
+              </div>
+              <div>
+                <h1>hi</h1>
               </div>
               <div>
                 <label htmlFor="email" className="block text-sm font-medium text-slate-700 mb-1">Email</label>
