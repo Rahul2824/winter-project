@@ -79,6 +79,7 @@ export default function Contact() {
               <div>
                 <h1>hi</h1>
                 <h1>hi</h1>
+                <h1>hi</h1>
               </div>
               <div>
                 <label htmlFor="email" className="block text-sm font-medium text-slate-700 mb-1">Email</label>
